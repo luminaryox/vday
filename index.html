@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Among Us To Forever 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ================= GLOBAL ================= */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: black;
+            color: white;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        section {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 25px;
+            transition: 1s ease;
+        }
+        
+        .active {
+            display: flex;
+            animation: fadeIn 1.2s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            max-width: 700px;
+            margin: 10px 0;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+        
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 30px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.4s;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+        }
+        /* ================= PASSWORD ================= */
+        
+        #passwordPage {
+            background: linear-gradient(180deg, #14001f, #33004d);
+            font-family: 'Cinzel', serif;
+        }
+        
+        #passwordPage input {
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        /* ================= INTRO ================= */
+        
+        #intro {
+            background: linear-gradient(180deg, #000000, #1a1a1a);
+            font-family: 'Great Vibes', cursive;
+        }
+        /* ================= STORY ================= */
+        
+        #story {
+            background: linear-gradient(180deg, #001f3f, #003366);
+            font-family: 'Playfair Display', serif;
+        }
+        /* ================= MOMENTS ================= */
+        
+        #moments {
+            background: linear-gradient(180deg, #3a0c0c, #660000);
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .gallery img {
+            width: 90%;
+            max-width: 320px;
+            margin: 15px 0;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+        /* ================= DEEP ================= */
+        
+        #deep {
+            background: linear-gradient(180deg, #2b1055, #7597de);
+            font-family: 'Great Vibes', cursive;
+        }
+        /* ================= SURPRISE ================= */
+        
+        #surprise {
+            background: linear-gradient(180deg, #000000, #434343);
+            font-family: 'Cinzel', serif;
+        }
+        /* ================= GIFTS ================= */
+        
+        #gifts {
+            background: linear-gradient(180deg, #ff416c, #ff4b2b);
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Gift box */
+        
+        .gift-box {
+            width: 120px;
+            height: 120px;
+            background: white;
+            position: relative;
+            margin: 20px auto;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        
+        .gift-box::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 25px;
+            background: red;
+            top: 45px;
+            left: 0;
+        }
+        
+        .gift-box::after {
+            content: "🎀";
+            position: absolute;
+            top: -25px;
+            left: 35px;
+            font-size: 50px;
+        }
+        
+        .gift-message {
+            display: none;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+        /* ================= VOICE ================= */
+        
+        #voice {
+            background: linear-gradient(180deg, #000428, #004e92);
+            font-family: 'Playfair Display', serif;
+        }
+        /* ================= PROMISE ================= */
+        
+        #promise {
+            background: linear-gradient(180deg, #141e30, #243b55);
+            font-family: 'Great Vibes', cursive;
+        }
+        /* ================= HEARTS ================= */
+        
+        .heart {
+            position: fixed;
+            color: red;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+        /* ================= MOBILE ================= */
+        
+        @media(max-width:768px) {
+            h1 {
+                font-size: 28px;
+            }
+            p {
+                font-size: 16px;
+            }
+            button {
+                width: 90%;
+            }
+        }
+        /* Extra spacing to increase cinematic feel */
+        
+        .spacer {
+            height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= PASSWORD ================= -->
+
+    <section id="passwordPage" class="active">
+        <h1>Only For Olivia 💖</h1>
+        <p>Enter the secret date of destiny...</p>
+        <input type="password" id="passInput" placeholder="DDMM">
+        <button onclick="checkPass()">Enter Our World</button>
+    </section>
+
+    <!-- ================= INTRO ================= -->
+
+    <section id="intro">
+        <h1>Cutieeee 💕</h1>
+        <p>Ooye hoye cutieeee jiiii…</p>
+        <p>This is not just a website.</p>
+        <p>This is our universe.</p>
+        <p>This is the story of how a random game became my forever.</p>
+        <button onclick="next('story')">Start Our Story</button>
+    </section>
+
+    <!-- ================= STORY ================= -->
+
+    <section id="story">
+        <h1>November 5 • 6:24 PM</h1>
+        <p>Among Us.</p>
+        <p>A random lobby.</p>
+        <p>A random moment.</p>
+        <p>But fate doesn’t look random when you look back.</p>
+        <p>Out of everyone in that game...</p>
+        <p>My heart noticed you.</p>
+        <p>I didn’t know it that day...</p>
+        <p>But that was the moment my life shifted.</p>
+        <p>From strangers…</p>
+        <p>To something beautiful.</p>
+        <p>Cutieeee… Ooye hoye cutieeee jiiii…</p>
+        <button onclick="next('moments')">See Our Memories</button>
+    </section>
+
+    <!-- ================= MOMENTS ================= -->
+
+    <section id="moments">
+        <h1>Our Special Moments 💞</h1>
+
+        <div class="gallery">
+            <img src="pic1.jpg.jpg">
+            <p>From where it all started.</p>
+
+            <img src="pic2.jpg.jpg">
+            <p>Late night talks when the world was asleep.</p>
+
+            <img src="pic3.jpg.jpg">
+            <p>These out of sudden eye contacts takes my breaths away.</p>
+
+            <img src="pic4.jpg.jpg">
+            <p>Every moment with you feels like destiny. Love you so much...</p>
+        </div>
+
+        <button onclick="next('deep')">Read My Heart</button>
+    </section>
+
+    <!-- ================= DEEP ================= -->
+
+    <section id="deep">
+        <h1>What You Mean To Me</h1>
+
+        <p>You are not just someone I love.</p>
+        <p>You are my peace in chaos.</p>
+        <p>You are my calm in storms.</p>
+        <p>Long distance is hard.</p>
+        <p>But loving you is effortless.</p>
+        <p>Miles cannot defeat what hearts have built.</p>
+        <p>Every night I miss you.</p>
+        <p>Every morning I choose you.</p>
+
+        <button onclick="showSpecial()">Special Message 💌</button>
+
+        <p id="specialMsg" style="display:none;">
+            No matter what life throws at us... I will always choose you. Again. And again. And again.
+        </p>
+
+        <button onclick="next('surprise')">Next Surprise</button>
+    </section>
+
+    <!-- ================= SURPRISE ================= -->
+
+    <section id="surprise">
+        <h1>Hidden Surprise 🎁</h1>
+        <button onclick="reveal()">Click Me Cutieeee</button>
+
+        <p id="hidden" style="display:none;">
+            From Among Us… To Forever Us. This is not coincidence. This is destiny.
+        </p>
+
+        <button onclick="next('gifts')">Open Your Gifts</button>
+    </section>
+
+    <!-- ================= GIFTS ================= -->
+
+    <section id="gifts">
+        <h1>Your Gift 💝</h1>
+
+        <div class="gift-box" onclick="openGift()"></div>
+
+        <p class="gift-message" id="giftText">
+            Inside this box: My loyalty. My heart. My future. My forever.
+        </p>
+
+        <button onclick="next('voice')">Hear My Voice</button>
+    </section>
+
+    <!-- ================= VOICE ================= -->
+
+    <section id="voice">
+        <h1>A Voice From My Heart 🎙️</h1>
+        <p>Press play and feel every word...</p>
+        <audio controls>
+<source src="voice.mp3.m4a" type="audio/mpeg">
+</audio>
+        <button onclick="next('promise')">Final Promise</button>
+    </section>
+
+    <!-- ================= PROMISE ================= -->
+
+    <section id="promise">
+        <h1>Forever Promise 💖</h1>
+
+        <p>Distance will never defeat us.</p>
+        <p>Time will never change us.</p>
+        <p>November 5, 6:24 PM was fate.</p>
+        <p>Among Us brought us together.</p>
+        <p>But love is what keeps us together.</p>
+
+        <div class="spacer"></div>
+
+        <h1>Olivia...</h1>
+
+        <h1>Cutieeee jiiiiiii…</h1>
+
+
+
+        <div class="spacer"></div>
+
+        <p>I choose you.</p>
+        <p>Today.</p>
+        <p>Tomorrow.</p>
+        <p>Forever.</p>
+        <p>Love you soooo muchhhhh❤️❤️</p>
+    </section>
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script>
+        function checkPass() {
+            if (document.getElementById("passInput").value === "0511") {
+                next("intro");
+            }
+        }
+
+        function next(id) {
+            document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function showSpecial() {
+            document.getElementById("specialMsg").style.display = "block";
+        }
+
+        function reveal() {
+            document.getElementById("hidden").style.display = "block";
+        }
+
+        function openGift() {
+            document.getElementById("giftText").style.display = "block";
+        }
+
+        /* Floating Hearts */
+
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 25 + 10 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 400);
+    </script>
+    <!-- ================= BACKGROUND MUSIC ADD-ON (ADDED ONLY) ================= -->
+
+    <audio id="bgMusic" loop>
+    <source src="bgmusic.mp3.mp3" type="audio/mpeg">
+</audio>
+
+    <button id="musicBtn" style="
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:9999;
+padding:10px 18px;
+border-radius:30px;
+border:none;
+background:rgba(255,255,255,0.2);
+color:white;
+backdrop-filter:blur(10px);
+cursor:pointer;
+">
+🎵 Play Music
+</button>
+
+    <script>
+        /* Background Music System - Added Only */
+
+        const bgMusic = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+
+        bgMusic.volume = 0.4; // soft romantic volume
+
+        // Auto start after first interaction (mobile safe)
+        document.body.addEventListener("click", function autoStart() {
+            bgMusic.play().then(() => {
+                musicBtn.innerHTML = "🎵 Pause Music";
+            }).catch(() => {});
+            document.body.removeEventListener("click", autoStart);
+        });
+
+        // Toggle button
+        musicBtn.addEventListener("click", function() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.innerHTML = "🎵 Pause Music";
+            } else {
+                bgMusic.pause();
+                musicBtn.innerHTML = "🎵 Play Music";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
